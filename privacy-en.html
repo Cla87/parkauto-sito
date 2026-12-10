@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park AUTO – Privacy policy</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; color: #1b1b1b; }
+  h1 { color: #1565C0; } h2 { margin-top: 28px; color: #1565C0; font-size: 1.15em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; } td, th { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; text-align: left; }
+  .small { color: #555; font-size: .9em; }
+  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } td, th { border-color: #444; } .small { color: #aaa; } }
+</style>
+</head>
+<body>
+<h1>Park AUTO – Privacy policy</h1>
+<p class="small">Last updated: 9 December 2026 · <a href="privacy-it.html">Italiano</a></p>
+
+<p><b>In short:</b> Park AUTO has no accounts, shows no ads and uses no analytics or tracking tools.
+Your parkings stay on your phone, in an encrypted database. If you use family sharing (Pro), data travels
+from phone to phone <b>end-to-end encrypted</b>: our server delivers it without being able to read it and
+<b>stores nothing</b>.</p>
+
+<h2>1. Data controller</h2>
+<p>STRANIVERSO DI CLAUDIA BANCHI (sole proprietorship), Via Lulli 3, 50144 Florence (FI), Italy – VAT IT07408100480 – email: <a href="mailto:parkauto.app@gmail.com">parkauto.app@gmail.com</a>.</p>
+
+<h2>2. What data the app handles and where</h2>
+<table>
+<tr><th>Data</th><th>Where it stays</th><th>Why</th></tr>
+<tr><td>Parking position (coordinates, accuracy, time), car names, notes, expiry times, history</td>
+    <td>Only on your phone, in an encrypted database (AES-256) whose key is protected by the phone's hardware. Excluded from backups.</td>
+    <td>To save where you parked and find your car.</td></tr>
+<tr><td>Car Bluetooth (name and address of the car stereo)</td><td>Only on your phone. Never shared.</td><td>Automatic saving when you leave the car (Pro).</td></tr>
+<tr><td>Street-cleaning zones (streets and rules) and garages</td><td>On your phone (encrypted) and, encrypted, on your family's phones.</td><td>To warn you about street cleaning and not when the car is in a garage (Pro).</td></tr>
+<tr><td>Scooter: the scooter's Bluetooth fingerprint and the moments Android sees you get on/off a vehicle</td><td>Only on your phone (the diagnostics log keeps the last 50 events, without positions).</td><td>To save the scooter's spot when you get off (Pro).</td></tr>
+<tr><td>Backups (optional)</td><td>A file encrypted with your password (AES-256-GCM, key derived with PBKDF2) in the folder you choose, e.g. Google Drive. We never receive it and it cannot be read without the password.</td><td>To recover your data on a new phone.</td></tr>
+<tr><td>Photo of the spot (optional, Pro)</td><td>Only on your phone, in the app's private storage: it does not go to the Gallery, is not included in backups, and is never sent to your family or to our server. It is re-compressed when saved, so it carries no camera EXIF data (such as location). It deletes itself after you leave, as chosen in Defaults, or when the parking is deleted.</td><td>To remind you where the car is (floor, pillar, signs).</td></tr>
+<tr><td>Departure ("I've left" or Bluetooth disconnection)</td><td>On your phone and, encrypted, on your family's phones.</td><td>To turn off the expiry alarms on every family phone and remind you to stop paid parking.</td></tr>
+<tr><td>Your name (optional)</td><td>On your phone and, encrypted, on your family's phones.</td><td>To show your family who parked.</td></tr>
+<tr><td>Pro purchase receipt</td><td>On your phone (encrypted). Sent to our server only to be checked with Google, not stored.</td><td>To verify that Pro was purchased.</td></tr>
+<tr><td>Free license code (if you have one)</td><td>On your phone and in your backups. It contains the name it was issued to. Sent to our server only when you create a family, to check its signature, and not stored.</td><td>To unlock Pro without a purchase.</td></tr>
+</table>
+<p><b>App lock (optional):</b> fingerprint, face or PIN are handled by Android. The app only receives the result (unlocked yes/no): biometric data never reaches the app or us.</p>
+<p><b>Share:</b> if you tap Share, the app prepares a text with the vehicle name, street, note and a Google Maps link and hands it to the app you choose (for example WhatsApp). It happens only when you ask; from then on that app's privacy policy applies.</p>
+<p><b>Support:</b> if you choose "Report a problem", your email app opens with only the app and Android versions: no parking data. We receive and keep your email only to reply to you.</p>
+
+<h2>3. Family sharing (optional, Pro)</h2>
+<ul>
+<li>Every message (car, parking, note, expiry, departure, zones, garages, name) is encrypted on the phone with AES-256-GCM, using a key that exists only on the family's phones. The key is exchanged in person through a QR code.</li>
+<li>Our server (Cloudflare Workers) receives the encrypted package, checks the family is valid and delivers it through Firebase Cloud Messaging (Google). <b>It has no database and stores nothing.</b> It cannot read the content.</li>
+<li>Delivering messages requires the <b>push addresses</b> (Firebase tokens) of the family's phones: they are stored only on the members' phones and pass through the server only for delivery. The token is created only when you join a family and deleted when you leave.</li>
+<li>If a phone is off, Firebase keeps the encrypted message until delivery, at most 4 weeks.</li>
+</ul>
+
+<h2>4. Third-party services</h2>
+<table>
+<tr><th>Service</th><th>What it receives</th><th>Role</th></tr>
+<tr><td>Google Maps SDK</td><td>The map area you view (to download map tiles); it does not know it is a parking.</td><td>Independent controller – <a href="https://policies.google.com/privacy">Google privacy</a></td></tr>
+<tr><td>Phone address service (geocoding, usually Google)</td><td>The coordinates, to get the street. <b>Can be turned off</b> in settings.</td><td>Independent controller</td></tr>
+<tr><td>OpenStreetMap / public Overpass servers (overpass-api.de and others)</td><td>Only when you create or edit a street-cleaning zone: the rectangle or outline of the area on the map and the phone's IP address. They don't know who you are or that you parked.</td><td>Independent controllers</td></tr>
+<tr><td>Google Play (purchases, Play Integrity)</td><td>Purchase data, handled by Google. We do not receive your name, email or payment details.</td><td>Independent controller</td></tr>
+<tr><td>Firebase Cloud Messaging (Google)</td><td>Family only: phone token and unreadable encrypted packages.</td><td>Processor</td></tr>
+<tr><td>Cloudflare (relay server)</td><td>Family only: encrypted packages, recipients' tokens, IP address (technical, not stored by our code).</td><td>Processor</td></tr>
+</table>
+<p>Google and Cloudflare may process data in the United States: transfers rely on the EU-US Data Privacy Framework and/or the European Commission's Standard Contractual Clauses.</p>
+
+<h2>5. Legal basis</h2>
+<p>Performance of the service you request (Art. 6(1)(b) GDPR): saving parkings and, if you enable it, sharing them with your family. Background location is used only if you enable automatic saving, and only for a few seconds after the phone disconnects from the car's Bluetooth.</p>
+
+<h2>6. Retention and deletion</h2>
+<ul>
+<li>Nothing is stored on our server.</li>
+<li>On the phone, data stays until you delete it: single parkings, cars, older history, or everything from <i>Settings → Delete all data</i>. Uninstalling the app deletes the data.</li>
+<li>With Pro, history cleans itself (on by default): every day parkings older than 3 months are deleted, except the latest one of each vehicle. It can be turned off.</li>
+<li>When you leave the family, the key and push addresses are deleted from the phone.</li>
+<li>When you change phone, the old phone deletes its data as soon as it receives the notice from the new one. You manage and delete backup files yourself.</li>
+</ul>
+
+<h2>7. Permissions</h2>
+<p>Location (save the parking), background location (Pro automatic saving only), nearby devices (recognize the car's Bluetooth and look for the scooter), physical activity (scooter only: to know when you get off a vehicle; recognition happens on the phone), notifications, exact alarms (expiry alarm), start at boot (reschedule alarms). The camera for the QR code is handled by Google Play Services: the image stays on the phone. The photo of the spot is taken with the phone's camera app, which Park AUTO asks for a single shot: Park AUTO has no camera permission. The compass uses the phone's sensors, with no permission.</p>
+
+<h2>8. Your rights</h2>
+<p>You can exercise your rights of access, rectification, erasure, restriction, portability and objection (Arts. 15-22 GDPR) by writing to <a href="mailto:parkauto.app@gmail.com">parkauto.app@gmail.com</a>. Since we store no data on the server, almost all data is already under your direct control in the app. You may lodge a complaint with your data protection authority (in Italy: <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>).</p>
+
+<h2>9. Children</h2>
+<p>The app is not intended for children under 14.</p>
+
+<h2>10. Security</h2>
+<p>Encrypted database, keys in the Android Keystore, HTTPS-only communication, end-to-end encryption for families, no content logs on the server, no automatic backup of app data (you make backups yourself, encrypted with your password), optional app lock with fingerprint, face or PIN, check that the app has not been tampered with.</p>
+
+<h2>11. Changes</h2>
+<p>Any changes will be published on this page with a new update date.</p>
+</body>
+</html>

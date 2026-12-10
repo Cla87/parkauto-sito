@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park AUTO – Informativa privacy</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px; line-height: 1.55; color: #1b1b1b; }
+  h1 { color: #1565C0; } h2 { margin-top: 28px; color: #1565C0; font-size: 1.15em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; } td, th { border: 1px solid #ccc; padding: 6px 8px; vertical-align: top; text-align: left; }
+  .small { color: #555; font-size: .9em; }
+  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } td, th { border-color: #444; } .small { color: #aaa; } }
+</style>
+</head>
+<body>
+<h1>Park AUTO – Informativa sulla privacy</h1>
+<p class="small">Ultimo aggiornamento: 9 dicembre 2026 · <a href="privacy-en.html">English</a></p>
+
+<p><b>In breve:</b> Park AUTO non ha account, non mostra pubblicità e non usa strumenti di statistica o tracciamento.
+I tuoi parcheggi restano sul tuo telefono, in un database cifrato. Se usi la condivisione in famiglia (Pro),
+i dati viaggiano da telefono a telefono <b>cifrati end-to-end</b>: il nostro server li consegna senza poterli leggere
+e <b>non conserva nulla</b>.</p>
+
+<h2>1. Titolare del trattamento</h2>
+<p>STRANIVERSO DI CLAUDIA BANCHI (ditta individuale), Via Lulli 3, 50144 Firenze (FI), Italia – P. IVA 07408100480 – email: <a href="mailto:parkauto.app@gmail.com">parkauto.app@gmail.com</a>.</p>
+
+<h2>2. Quali dati tratta l'app e dove</h2>
+<table>
+<tr><th>Dato</th><th>Dove resta</th><th>Perché</th></tr>
+<tr><td>Posizione del parcheggio (coordinate, precisione, ora), nome delle auto, note, scadenze, storico</td>
+    <td>Solo sul tuo telefono, in un database cifrato (AES-256) con una chiave protetta dall'hardware del telefono. Escluso dai backup.</td>
+    <td>Salvare dove hai parcheggiato e ritrovare l'auto.</td></tr>
+<tr><td>Bluetooth dell'auto (nome e indirizzo dell'autoradio)</td><td>Solo sul tuo telefono. Non viene mai condiviso.</td><td>Salvataggio automatico quando scendi dall'auto (Pro).</td></tr>
+<tr><td>Zone della pulizia strade (vie e regole) e garage</td><td>Sul tuo telefono (cifrati) e, cifrati, sui telefoni della tua famiglia.</td><td>Avvisarti della pulizia strade e non avvisarti quando l'auto è in garage (Pro).</td></tr>
+<tr><td>Scooter: impronta Bluetooth dello scooter e momenti in cui Android ti vede salire/scendere da un mezzo</td><td>Solo sul tuo telefono (il registro di diagnostica tiene gli ultimi 50 eventi, senza posizioni).</td><td>Salvare il parcheggio dello scooter quando scendi (Pro).</td></tr>
+<tr><td>Backup (facoltativi)</td><td>Un file cifrato con la tua password (AES-256-GCM, chiave ricavata con PBKDF2) nella cartella che scegli tu, per esempio Google Drive. Noi non lo riceviamo e senza password non si può leggere.</td><td>Recuperare i dati su un telefono nuovo.</td></tr>
+<tr><td>Foto del posto (facoltativa, Pro)</td><td>Solo sul tuo telefono, nella memoria privata dell'app: non va in Galleria, non è inclusa nei backup, non viene mai inviata alla famiglia né al nostro server. Al salvataggio viene ricompressa, quindi non contiene i dati EXIF della fotocamera (come la posizione). Si cancella da sola dopo la partenza, secondo la scelta nei Valori predefiniti, o quando il parcheggio viene eliminato.</td><td>Ricordarti dov'è l'auto (piano, colonna, cartelli).</td></tr>
+<tr><td>Partenza ("Sono ripartito" o stacco dal Bluetooth)</td><td>Sul tuo telefono e, cifrata, sui telefoni della tua famiglia.</td><td>Spegnere le sveglie della scadenza su tutti i telefoni della famiglia e ricordarti di chiudere la sosta pagata.</td></tr>
+<tr><td>Il tuo nome (facoltativo)</td><td>Sul tuo telefono e, cifrato, sui telefoni della tua famiglia.</td><td>Mostrare alla famiglia chi ha parcheggiato.</td></tr>
+<tr><td>Ricevuta d'acquisto del Pro</td><td>Sul tuo telefono (cifrata). Inviata al nostro server solo per la verifica con Google, non salvata.</td><td>Verificare che il Pro sia stato acquistato.</td></tr>
+<tr><td>Codice di licenza gratuito (se ne hai uno)</td><td>Sul tuo telefono e nei tuoi backup. Contiene il nome a cui è intestato. Inviato al nostro server solo quando crei una famiglia, per verificarne la firma, e non salvato.</td><td>Attivare il Pro senza acquisto.</td></tr>
+</table>
+<p><b>Blocco dell'app (facoltativo):</b> impronta, volto o PIN sono gestiti da Android. L'app riceve solo l'esito (sbloccato sì/no): i dati biometrici non arrivano mai all'app né a noi.</p>
+<p><b>Condividi:</b> se tocchi Condividi, l'app prepara un testo con nome del veicolo, via, nota e link di Google Maps e lo passa all'app che scegli tu (per esempio WhatsApp). Avviene solo quando lo chiedi tu; da quel momento vale l'informativa dell'app scelta.</p>
+<p><b>Assistenza:</b> se scegli "Segnala un problema", si apre la tua app di email con solo la versione dell'app e di Android: nessun dato dei parcheggi. Riceviamo e conserviamo la tua email solo per risponderti.</p>
+
+<h2>3. Condivisione in famiglia (facoltativa, Pro)</h2>
+<ul>
+<li>Ogni messaggio (auto, parcheggio, nota, scadenza, partenza, zone, garage, nome) è cifrato sul telefono con AES-256-GCM, con una chiave che esiste solo sui telefoni della famiglia. La chiave si scambia di persona con un QR code.</li>
+<li>Il nostro server (Cloudflare Workers) riceve il pacchetto cifrato, controlla che la famiglia sia valida e lo consegna tramite Firebase Cloud Messaging (Google). <b>Non ha un database e non salva nulla.</b> Non può leggere il contenuto.</li>
+<li>Per consegnare i messaggi servono gli <b>indirizzi push</b> (token Firebase) dei telefoni della famiglia: sono conservati solo sui telefoni dei membri e passano dal server solo per la consegna. Il token viene creato solo quando entri in una famiglia e cancellato quando esci.</li>
+<li>Se un telefono è spento, Firebase conserva il messaggio cifrato fino alla consegna, al massimo 4 settimane.</li>
+</ul>
+
+<h2>4. Servizi di terze parti</h2>
+<table>
+<tr><th>Servizio</th><th>Cosa riceve</th><th>Ruolo</th></tr>
+<tr><td>Google Maps SDK</td><td>La zona della mappa che visualizzi (per scaricare le immagini della mappa), non sa che è un parcheggio.</td><td>Titolare autonomo – <a href="https://policies.google.com/privacy">privacy Google</a></td></tr>
+<tr><td>Servizio indirizzi del telefono (geocoding, di solito Google)</td><td>Le coordinate, per ottenere la via. <b>Disattivabile</b> nelle impostazioni.</td><td>Titolare autonomo</td></tr>
+<tr><td>OpenStreetMap / server Overpass pubblici (overpass-api.de e altri)</td><td>Solo quando crei o modifichi una zona della pulizia: il rettangolo o il contorno dell'area sulla mappa e l'indirizzo IP del telefono. Non sanno chi sei né che hai parcheggiato.</td><td>Titolari autonomi</td></tr>
+<tr><td>Google Play (acquisti, Play Integrity)</td><td>I dati dell'acquisto, gestito da Google. Noi non riceviamo nome, email o dati di pagamento.</td><td>Titolare autonomo</td></tr>
+<tr><td>Firebase Cloud Messaging (Google)</td><td>Solo con la famiglia: token del telefono e pacchetti cifrati illeggibili.</td><td>Responsabile del trattamento</td></tr>
+<tr><td>Cloudflare (server postino)</td><td>Solo con la famiglia: pacchetti cifrati, token dei destinatari, indirizzo IP (tecnico, non salvato dal nostro codice).</td><td>Responsabile del trattamento</td></tr>
+</table>
+<p>Google e Cloudflare possono trattare dati negli Stati Uniti: i trasferimenti avvengono sulla base dell'EU-US Data Privacy Framework e/o delle Clausole contrattuali standard della Commissione europea.</p>
+
+<h2>5. Base giuridica</h2>
+<p>Esecuzione del servizio che richiedi (art. 6.1.b GDPR): salvare i parcheggi e, se lo attivi, condividerli con la tua famiglia. La posizione in background è usata solo se attivi il salvataggio automatico e solo per pochi secondi dopo lo stacco dal Bluetooth dell'auto.</p>
+
+<h2>6. Conservazione e cancellazione</h2>
+<ul>
+<li>Sul nostro server non viene conservato nulla.</li>
+<li>Sul telefono i dati restano finché non li cancelli: puoi eliminare singoli parcheggi, auto, lo storico più vecchio, oppure tutto da <i>Impostazioni → Cancella tutti i dati</i>. Disinstallando l'app i dati vengono eliminati.</li>
+<li>Con il Pro lo storico si pulisce da solo (di serie): ogni giorno vengono cancellati i parcheggi più vecchi di 3 mesi, tranne l'ultimo di ogni veicolo. Si può spegnere.</li>
+<li>Uscendo dalla famiglia, chiave e indirizzi push vengono cancellati dal telefono.</li>
+<li>Con il cambio telefono, il telefono vecchio cancella i suoi dati appena riceve l'avviso dal nuovo. I file di backup li gestisci e cancelli tu.</li>
+</ul>
+
+<h2>7. Permessi richiesti</h2>
+<p>Posizione (salvare il parcheggio), posizione in background (solo salvataggio automatico Pro), dispositivi nelle vicinanze (riconoscere il Bluetooth dell'auto e cercare lo scooter), attività fisica (solo scooter: capire quando scendi da un mezzo; il riconoscimento avviene sul telefono), notifiche, sveglie esatte (sveglia di scadenza), avvio all'accensione (riprogrammare le sveglie). La fotocamera per il QR è gestita da Google Play Services: l'immagine resta sul telefono. La foto del posto si scatta con l'app fotocamera del telefono, a cui Park AUTO chiede un solo scatto: Park AUTO non ha il permesso della fotocamera. La bussola usa i sensori del telefono, senza permessi.</p>
+
+<h2>8. I tuoi diritti</h2>
+<p>Puoi esercitare i diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione (artt. 15-22 GDPR) scrivendo a <a href="mailto:parkauto.app@gmail.com">parkauto.app@gmail.com</a>. Poiché non conserviamo dati sul server, quasi tutti i dati sono già sotto il tuo controllo diretto nell'app. Hai il diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
+
+<h2>9. Minori</h2>
+<p>L'app non è destinata a minori di 14 anni.</p>
+
+<h2>10. Sicurezza</h2>
+<p>Database cifrato, chiavi nell'Android Keystore, comunicazioni solo HTTPS, cifratura end-to-end per la famiglia, nessun log dei contenuti sul server, nessun backup automatico dei dati dell'app (i backup li fai tu, cifrati con la tua password), blocco facoltativo dell'app con impronta, volto o PIN, controllo che l'app non sia stata modificata.</p>
+
+<h2>11. Modifiche</h2>
+<p>Eventuali modifiche saranno pubblicate su questa pagina con la nuova data di aggiornamento.</p>
+</body>
+</html>

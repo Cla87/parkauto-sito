@@ -1,0 +1,292 @@
+<!doctype html>
+<!-- Ultima Modifica 09-12-2026 ore 23:58 -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Park AUTO – Ritrova l'auto, evita la multa</title>
+<meta name="description" content="Park AUTO salva dove hai parcheggiato, ti avvisa della pulizia strade e della scadenza della sosta. Nessun account, nessuna pubblicità, famiglia cifrata end-to-end.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --blue:#1565C0; --blue-d:#0D3C78; --free:#1F7A4A; --pro:#B07800; --amber:#FFC107;
+    --bg:#F7F9FC; --card:#FFFFFF; --text:#1B1B1F; --muted:#5A6070; --line:#E1E6EF;
+  }
+  [data-theme="dark"] {
+    --bg:#101318; --card:#1A1F27; --text:#E8EAF0; --muted:#A3AAB8; --line:#2A313C;
+    --free:#4CC38A; --pro:#E0AA2E;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--blue); } [data-theme="dark"] a { color:#90CAF9; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
+  html[lang="it"] [lang-only="en"], html[lang="en"] [lang-only="it"] { display:none !important; }
+
+  /* barra */
+  .bar { display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.2rem; color:#fff; text-decoration:none; }
+  .brand img { width:40px; height:40px; border-radius:10px; }
+  .tools button { background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:6px 14px; font:inherit; font-size:.9rem; cursor:pointer; margin-left:6px; }
+  .tools button:hover { background:rgba(255,255,255,.28); }
+
+  /* hero */
+  header { background:linear-gradient(160deg,var(--blue),var(--blue-d)); color:#fff; padding-bottom:56px; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding-top:30px; }
+  .hero h1 { font-size:clamp(2.1rem,5vw,3.3rem); line-height:1.1; margin:0 0 16px; }
+  .hero p.lead { font-size:1.2rem; color:#DCE8FA; margin:0 0 24px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 28px; padding:0; list-style:none; }
+  .chips li { background:rgba(255,255,255,.14); border-radius:999px; padding:6px 14px; font-size:.95rem; }
+  .play { display:inline-flex; align-items:center; gap:10px; background:#000; color:#fff; text-decoration:none; padding:12px 22px; border-radius:12px; font-weight:600; border:1px solid #444; }
+  .play small { display:block; font-weight:400; font-size:.75rem; opacity:.8; }
+  .hero .shot { justify-self:center; width:min(320px,80vw); border-radius:28px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+
+  section { padding:64px 0; }
+  h2 { font-size:clamp(1.6rem,3.5vw,2.2rem); margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 32px; font-size:1.1rem; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .card .ico { font-size:1.8rem; }
+  .card h3 { margin:8px 0 6px; font-size:1.1rem; }
+  .card p { margin:0; color:var(--muted); }
+
+  /* sicurezza */
+  .sec { background:linear-gradient(160deg,#0B2545,#13315C); color:#fff; }
+  .sec .sub { color:#B9C8E0; }
+  .sec .card { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); }
+  .sec .card p { color:#C9D6EA; }
+  .sec .badge { display:inline-block; background:var(--amber); color:#1B1B1F; font-weight:700; font-size:.8rem; border-radius:999px; padding:3px 10px; margin-bottom:14px; }
+
+  /* galleria */
+  .gallery { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; }
+  .gallery img { width:250px; flex:0 0 auto; border-radius:18px; scroll-snap-align:start; box-shadow:0 8px 24px rgba(0,0,0,.15); }
+
+  /* gratis / pro */
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .plan { background:var(--card); border:2px solid var(--line); border-radius:20px; padding:26px; }
+  .plan.free { border-color:var(--free); } .plan.pro { border-color:var(--pro); }
+  .tag { display:inline-block; color:#fff; font-weight:700; letter-spacing:.05em; border-radius:8px; padding:4px 12px; font-size:.85rem; }
+  .free .tag { background:var(--free); } .pro .tag { background:var(--pro); }
+  .plan h3 { margin:12px 0 4px; font-size:1.3rem; }
+  .plan .note { color:var(--muted); margin:0 0 14px; }
+  .plan ul { margin:0; padding-left:0; list-style:none; }
+  .plan li { padding:6px 0 6px 28px; position:relative; border-top:1px solid var(--line); }
+  .plan li::before { content:"✓"; position:absolute; left:4px; font-weight:700; }
+  .free li::before { color:var(--free); } .pro li::before { color:var(--pro); }
+
+  details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin-bottom:10px; }
+  summary { font-weight:600; cursor:pointer; }
+  details p { color:var(--muted); margin:10px 0 0; }
+
+  footer { border-top:1px solid var(--line); padding:32px 0 48px; color:var(--muted); font-size:.92rem; }
+  footer .links a { margin-right:16px; }
+
+  @media (max-width:760px) {
+    .hero, .plans { grid-template-columns:1fr; }
+    .hero .shot { width:240px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#"><img src="img/icon.png" alt="">Park AUTO</a>
+      <div class="tools">
+        <button id="langBtn" type="button" aria-label="Cambia lingua / Change language">EN</button>
+        <button id="themeBtn" type="button" aria-label="Tema chiaro o scuro / Light or dark theme">◐</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1 lang-only="it">Ritrova l'auto.<br>Evita la multa.</h1>
+        <h1 lang-only="en">Find your car.<br>Skip the fine.</h1>
+        <p class="lead" lang-only="it">Park AUTO ricorda dove hai parcheggiato, ti avvisa prima che scada la sosta e quando la tua via sta per essere pulita. Senza account, senza pubblicità, con i dati sul tuo telefono.</p>
+        <p class="lead" lang-only="en">Park AUTO remembers where you parked and warns you before your parking expires or your street is about to be cleaned. No account, no ads, your data stays on your phone.</p>
+        <ul class="chips" lang-only="it"><li>🔒 Nessun account</li><li>🚫 Zero pubblicità</li><li>🔐 Famiglia cifrata end-to-end</li><li>🌍 12 lingue</li></ul>
+        <ul class="chips" lang-only="en"><li>🔒 No account</li><li>🚫 Zero ads</li><li>🔐 End-to-end encrypted family</li><li>🌍 12 languages</li></ul>
+        <a class="play" href="https://play.google.com/store/apps/details?id=it.parkauto.app">
+          <span style="font-size:1.6rem">▶</span>
+          <span><small lang-only="it">Disponibile su</small><small lang-only="en">Get it on</small>Google Play</span>
+        </a>
+      </div>
+      <img class="shot" data-src="01" src="img/it-01.webp" alt="Park AUTO">
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- PREGI -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Tutto quello che serve, niente di più</h2>
+      <h2 lang-only="en">Everything you need, nothing more</h2>
+      <p class="sub" lang-only="it">Pensata per chi parcheggia in città, ogni giorno.</p>
+      <p class="sub" lang-only="en">Made for people who park in town, every day.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">📍</div>
+          <h3 lang-only="it">Salva con un tocco</h3><h3 lang-only="en">Save with one tap</h3>
+          <p lang-only="it">Tocca "Qui" e la posizione è salvata. Poi "Vai" ti riporta all'auto a piedi con Google Maps.</p>
+          <p lang-only="en">Tap "Here" and the spot is saved. "Go" walks you back to your car with Google Maps.</p></div>
+        <div class="card"><div class="ico">🚗</div>
+          <h3 lang-only="it">Anche da sola</h3><h3 lang-only="en">Even by itself</h3>
+          <p lang-only="it">Con il Pro il parcheggio si salva quando il telefono si stacca dal Bluetooth dell'auto. Per lo scooter, quando scendi.</p>
+          <p lang-only="en">With Pro, parking saves itself when your phone disconnects from the car's Bluetooth. For scooters, when you get off.</p></div>
+        <div class="card"><div class="ico">🧹</div>
+          <h3 lang-only="it">Pulizia strade</h3><h3 lang-only="en">Street cleaning</h3>
+          <p lang-only="it">Scegli le tue vie sulla mappa e i giorni della pulizia: se parcheggi lì, l'avviso arriva prima del carro attrezzi.</p>
+          <p lang-only="en">Pick your streets on the map and the cleaning days: park there and the warning arrives before the tow truck.</p></div>
+        <div class="card"><div class="ico">⏰</div>
+          <h3 lang-only="it">Sveglia di scadenza</h3><h3 lang-only="en">Expiry alarm</h3>
+          <p lang-only="it">Strisce blu o disco orario: la sveglia suona prima e alla scadenza.</p>
+          <p lang-only="en">Paid parking or time disc: the alarm rings before and at expiry.</p></div>
+        <div class="card"><div class="ico">👨‍👩‍👧</div>
+          <h3 lang-only="it">In famiglia</h3><h3 lang-only="en">For the family</h3>
+          <p lang-only="it">Chi vive con te vede subito dove hai lasciato l'auto, fino a 6 telefoni. Paga solo chi crea la famiglia.</p>
+          <p lang-only="en">The people you live with see right away where you left the car, up to 6 phones. Only the creator pays.</p></div>
+        <div class="card"><div class="ico">📝</div>
+          <h3 lang-only="it">Note, foto e bussola</h3><h3 lang-only="en">Notes, photo and compass</h3>
+          <p lang-only="it">Piano, posto, colonna; una foto del posto; la bussola che punta all'auto nei parcheggi coperti.</p>
+          <p lang-only="en">Level, spot, column; a photo of the spot; a compass pointing at your car in car parks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SICUREZZA -->
+  <section class="sec">
+    <div class="wrap">
+      <span class="badge" lang-only="it">PRIVACY E SICUREZZA</span><span class="badge" lang-only="en">PRIVACY &amp; SECURITY</span>
+      <h2 lang-only="it">Dove parcheggi sono affari tuoi</h2>
+      <h2 lang-only="en">Where you park is your business</h2>
+      <p class="sub" lang-only="it">Park AUTO è costruita per sapere di te il meno possibile.</p>
+      <p class="sub" lang-only="en">Park AUTO is built to know as little about you as possible.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🙈</div>
+          <h3 lang-only="it">Nessun account</h3><h3 lang-only="en">No account</h3>
+          <p lang-only="it">Niente registrazione, email o password. Apri l'app e la usi.</p>
+          <p lang-only="en">No sign-up, email or password. Open the app and use it.</p></div>
+        <div class="card"><div class="ico">💾</div>
+          <h3 lang-only="it">Dati cifrati sul telefono</h3><h3 lang-only="en">Encrypted on your phone</h3>
+          <p lang-only="it">Parcheggi e impostazioni stanno in un database cifrato (AES-256) con una chiave protetta dall'hardware del telefono.</p>
+          <p lang-only="en">Parkings and settings live in an encrypted database (AES-256) with a key protected by the phone's hardware.</p></div>
+        <div class="card"><div class="ico">🔐</div>
+          <h3 lang-only="it">Famiglia end-to-end</h3><h3 lang-only="en">End-to-end family</h3>
+          <p lang-only="it">La condivisione viaggia cifrata da telefono a telefono: il nostro server la consegna senza poterla leggere e non conserva nulla.</p>
+          <p lang-only="en">Sharing travels encrypted from phone to phone: our server delivers it without being able to read it and stores nothing.</p></div>
+        <div class="card"><div class="ico">🤝</div>
+          <h3 lang-only="it">Chiave solo dal vivo</h3><h3 lang-only="en">Key only in person</h3>
+          <p lang-only="it">Si entra nella famiglia inquadrando un QR code sul telefono di chi l'ha creata. Il codice scade in 10 minuti.</p>
+          <p lang-only="en">You join a family by scanning a QR code on the creator's phone. The code expires in 10 minutes.</p></div>
+        <div class="card"><div class="ico">👆</div>
+          <h3 lang-only="it">Blocco con impronta</h3><h3 lang-only="en">Fingerprint lock</h3>
+          <p lang-only="it">Se vuoi, l'app si apre solo con impronta, volto o PIN. I dati biometrici restano ad Android.</p>
+          <p lang-only="en">If you like, the app opens only with fingerprint, face or PIN. Biometric data stays with Android.</p></div>
+        <div class="card"><div class="ico">🚫</div>
+          <h3 lang-only="it">Zero pubblicità e tracciamento</h3><h3 lang-only="en">Zero ads and tracking</h3>
+          <p lang-only="it">Nessuna pubblicità, nessuno strumento di analisi o profilazione. Lo storico oltre 3 mesi si cancella da solo.</p>
+          <p lang-only="en">No ads, no analytics or profiling tools. History older than 3 months deletes itself.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOT -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Uno sguardo all'app</h2>
+      <h2 lang-only="en">A look at the app</h2>
+      <p class="sub" lang-only="it">Scorri per vedere le schermate.</p>
+      <p class="sub" lang-only="en">Scroll to see the screens.</p>
+      <div class="gallery">
+        <img data-src="01" src="img/it-01.webp" alt="" loading="lazy">
+        <img data-src="02" src="img/it-02.webp" alt="" loading="lazy">
+        <img data-src="03" src="img/it-03.webp" alt="" loading="lazy">
+        <img data-src="04" src="img/it-04.webp" alt="" loading="lazy">
+        <img data-src="05" src="img/it-05.webp" alt="" loading="lazy">
+        <img data-src="06" src="img/it-06.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- GRATIS / PRO -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Gratis o Pro?</h2>
+      <h2 lang-only="en">Free or Pro?</h2>
+      <p class="sub" lang-only="it">Il Pro è un acquisto unico su Google Play: nessun abbonamento.</p>
+      <p class="sub" lang-only="en">Pro is a one-time purchase on Google Play: no subscription.</p>
+      <div class="plans">
+        <div class="plan free">
+          <span class="tag" lang-only="it">GRATIS</span><span class="tag" lang-only="en">FREE</span>
+          <h3 lang-only="it">Per sempre gratis</h3><h3 lang-only="en">Free forever</h3>
+          <p class="note" lang-only="it">Senza pubblicità, come il Pro.</p><p class="note" lang-only="en">No ads, just like Pro.</p>
+          <ul lang-only="it"><li>Un veicolo</li><li>Salva con "Qui"</li><li>Mappa e "Vai"</li><li>Backup cifrati</li><li>Cambio telefono</li><li>Tema e colori</li></ul>
+          <ul lang-only="en"><li>One vehicle</li><li>Save with "Here"</li><li>Map and "Go"</li><li>Encrypted backups</li><li>Phone switch</li><li>Theme and colours</li></ul>
+        </div>
+        <div class="plan pro">
+          <span class="tag">PRO</span>
+          <h3 lang-only="it">Tutto in automatico</h3><h3 lang-only="en">Everything automatic</h3>
+          <p class="note" lang-only="it">Chi entra in una famiglia ha il Pro gratis.</p><p class="note" lang-only="en">Family members get Pro for free.</p>
+          <ul lang-only="it"><li>Veicoli senza limiti</li><li>Salvataggio automatico (Bluetooth)</li><li>Scooter</li><li>Famiglia cifrata, fino a 6 telefoni</li><li>Note, scadenza e sveglie</li><li>Correzione sulla mappa</li><li>Pulizia strade e garage</li><li>Widget e storico</li><li>Foto, bussola, condividi</li></ul>
+          <ul lang-only="en"><li>Unlimited vehicles</li><li>Automatic saving (Bluetooth)</li><li>Scooters</li><li>Encrypted family, up to 6 phones</li><li>Notes, expiry and alarms</li><li>Correct on the map</li><li>Street cleaning and garages</li><li>Widget and history</li><li>Photo, compass, share</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="wrap">
+      <h2 lang-only="it">Domande frequenti</h2>
+      <h2 lang-only="en">Frequently asked questions</h2>
+      <div lang-only="it">
+        <details><summary>Serve un account?</summary><p>No. Park AUTO funziona senza registrazione. L'acquisto del Pro passa da Google Play e si ripristina con lo stesso account Google.</p></details>
+        <details><summary>Chi può vedere dove parcheggio?</summary><p>Solo tu e, se la crei, la tua famiglia. Il nostro server consegna i messaggi cifrati senza poterli leggere e non li conserva.</p></details>
+        <details><summary>Consuma molta batteria?</summary><p>No: l'app non segue la tua posizione di continuo. La usa solo quando salva il parcheggio o quando apri la mappa e la bussola.</p></details>
+        <details><summary>Gli avvisi di pulizia sono ufficiali?</summary><p>No, sono promemoria basati sulle regole che imposti tu. Fa sempre fede la segnaletica (festivi, ordinanze temporanee).</p></details>
+        <details><summary>Come cancello i miei dati?</summary><p>Dall'app: Impostazioni → Cancella tutti i dati. Trovi tutti i dettagli nella pagina <a href="delete-data.html">Eliminare i dati</a>.</p></details>
+      </div>
+      <div lang-only="en">
+        <details><summary>Do I need an account?</summary><p>No. Park AUTO works without sign-up. The Pro purchase goes through Google Play and is restored with the same Google account.</p></details>
+        <details><summary>Who can see where I park?</summary><p>Only you and, if you create one, your family. Our server delivers the encrypted messages without being able to read them and does not keep them.</p></details>
+        <details><summary>Does it drain the battery?</summary><p>No: the app does not track your location continuously. It uses it only when it saves your parking or when you open the map and compass.</p></details>
+        <details><summary>Are street-cleaning warnings official?</summary><p>No, they are reminders based on the rules you set. Road signs always prevail (holidays, temporary orders).</p></details>
+        <details><summary>How do I delete my data?</summary><p>In the app: Settings → Delete all data. Full details on the <a href="delete-data.html">Delete your data</a> page.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="links">
+      <a href="privacy-it.html">Informativa privacy</a>
+      <a href="privacy-en.html">Privacy policy</a>
+      <a href="delete-data.html"><span lang-only="it">Eliminare i dati</span><span lang-only="en">Delete your data</span></a>
+      <a href="mailto:parkauto.app@gmail.com">parkauto.app@gmail.com</a>
+    </p>
+    <p>© 2026 STRANIVERSO DI CLAUDIA BANCHI – Via Lulli 3, 50144 Firenze (FI), Italia – P. IVA 07408100480</p>
+    <p><span lang-only="it">Google Play e il logo di Google Play sono marchi di Google LLC.</span><span lang-only="en">Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var html = document.documentElement;
+    var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    var lang = store.get('pa-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+    var theme = store.get('pa-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    function apply() {
+      html.lang = lang; html.dataset.theme = theme;
+      document.getElementById('langBtn').textContent = lang === 'it' ? 'EN' : 'IT';
+      document.querySelectorAll('img[data-src]').forEach(function (img) { img.src = 'img/' + lang + '-' + img.dataset.src + '.webp'; });
+    }
+    document.getElementById('langBtn').onclick = function () { lang = lang === 'it' ? 'en' : 'it'; store.set('pa-lang', lang); apply(); };
+    document.getElementById('themeBtn').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; store.set('pa-theme', theme); apply(); };
+    apply();
+  })();
+</script>
+</body>
+</html>
